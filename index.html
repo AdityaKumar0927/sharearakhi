@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sharearakhi — woven with love, sent across the miles</title>
+  <meta name="description" content="Send a digital rakhi to a loved one anywhere in the world. Choose from 25 intricate designs, weave in your words or your voice, and watch it unfurl for them. A silent vow made tangible.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fraunces:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html" aria-label="sharearakhi home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#ffdce6"/>
+        <g fill="#e86a92">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/>
+          <ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/>
+          <ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <g fill="#f490ae" transform="rotate(45 32 32)">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/>
+          <ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/>
+          <ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <circle cx="32" cy="32" r="11" fill="#b3223f" stroke="#d9a441" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#fdf4f6"/>
+      </svg>
+      sharearakhi
+    </a>
+    <div class="nav-links">
+      <a class="nav-plain" href="#essence">The essence</a>
+      <a class="nav-plain" href="#how">How it works</a>
+      <a class="nav-plain" href="#gallery">The rakhis</a>
+      <a class="btn btn-primary" href="create.html">Share a rakhi</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div id="heroPetals" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="hero-badge">🪢 Raksha Bandhan, wherever you are</span>
+        <h1>Woven with <span class="accent">love,</span><br>sent across the miles.</h1>
+        <p class="hero-sub">
+          A rakhi is a silent vow made tangible — <em>I am with you, always.</em>
+          Choose a design, weave in your words or your voice,
+          and send a thread that distance cannot cut.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-big" href="create.html">Share a rakhi</a>
+          <a class="btn btn-soft btn-big" href="#gallery">See the 25 designs</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="false"></div>
+    </div>
+  </header>
+
+  <div class="phrases" aria-hidden="true">
+    <div class="phrases-track" id="phrasesTrack"></div>
+  </div>
+
+  <section class="section essence" id="essence">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The essence</span>
+        <h2>A thread was never just a thread</h2>
+        <p>
+          On Raksha Bandhan, a sister ties a rakhi on her brother's wrist —
+          and in that small knot lives something enormous.
+        </p>
+      </div>
+      <div class="essence-grid">
+        <div class="card essence-card reveal">
+          <div class="art" data-rakhi="bandhan" aria-hidden="true"></div>
+          <h3>A vow of protection</h3>
+          <p>
+            The rakhi asks nothing aloud. It simply says:
+            whatever comes, you will not face it alone.
+          </p>
+          <span class="poetic">“Every knot, a promise.”</span>
+        </div>
+        <div class="card essence-card reveal">
+          <div class="art" data-rakhi="dhaaga" aria-hidden="true"></div>
+          <h3>A thread of memory</h3>
+          <p>
+            Shared summers, borrowed sweaters, old quarrels long forgiven —
+            all of it, wound into one bright thread.
+          </p>
+          <span class="poetic">“Every thread, a memory.”</span>
+        </div>
+        <div class="card essence-card reveal">
+          <div class="art" data-rakhi="ambar" aria-hidden="true"></div>
+          <h3>A bond beyond distance</h3>
+          <p>
+            Cities and oceans change nothing. When the rakhi unfurls,
+            the miles between two hearts quietly fold away.
+          </p>
+          <span class="poetic">“Tied here, felt everywhere.”</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Three small steps, one lasting knot</h2>
+      </div>
+      <div class="how-grid">
+        <div class="card how-step reveal">
+          <div class="num">1</div>
+          <h3>Choose your rakhi</h3>
+          <p>Twenty-five designs, each with its own name and meaning — find the one that feels like them.</p>
+        </div>
+        <div class="card how-step reveal">
+          <div class="num">2</div>
+          <h3>Weave in your heart</h3>
+          <p>Write a message, or record a short voice note. Your words are tied into the rakhi itself.</p>
+        </div>
+        <div class="card how-step reveal">
+          <div class="num">3</div>
+          <h3>Send the thread</h3>
+          <p>Share the link anywhere. When they open it, the rakhi unfurls for them — knot, bloom, and all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The rakhis</span>
+        <h2>Twenty-five threads, twenty-five meanings</h2>
+        <p>Every design is drawn fresh, petal by petal, the moment you open this page.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2>Tie a thread across the miles</h2>
+      <span class="poetic">A silent vow made tangible — it takes less than a minute.</span>
+      <a class="btn btn-soft btn-big" href="create.html">Share a rakhi now</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="poetic">“Woven with love. Every knot, a promise.”</span>
+      <div class="footer-links">
+        <a href="create.html">Share a rakhi</a>
+        <a href="#gallery">The designs</a>
+        <a href="#essence">The essence</a>
+      </div>
+      <p class="footer-small">sharearakhi — made with love for Raksha Bandhan. No accounts, no servers; your message lives inside the link you share.</p>
+    </div>
+  </footer>
+
+  <script src="js/rakhi.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
