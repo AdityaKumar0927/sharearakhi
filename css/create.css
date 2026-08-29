@@ -1,0 +1,256 @@
+/* ============================================================
+   sharearakhi — share-a-rakhi flow
+   ============================================================ */
+
+.create-page {
+  background:
+    radial-gradient(44rem 26rem at 108% 0%, rgba(216, 236, 250, 0.4), transparent 60%),
+    radial-gradient(40rem 26rem at -8% 12%, rgba(255, 220, 230, 0.55), transparent 60%),
+    var(--white);
+}
+
+.create-head {
+  text-align: center;
+  padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.create-head h1 .poetic { font-size: 0.94em; }
+
+.create-head p { margin-top: 0.5rem; font-size: 1.05rem; }
+
+/* ---------- layout ---------- */
+.create-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.6rem;
+  align-items: start;
+  padding-bottom: 4rem;
+}
+
+@media (max-width: 920px) {
+  .create-layout { grid-template-columns: 1fr; }
+  .create-preview { order: -1; }
+}
+
+.create-steps { display: flex; flex-direction: column; gap: 1.4rem; }
+
+.step { padding: 1.8rem 1.7rem; }
+
+.step h2 {
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--white);
+  background: radial-gradient(circle at 34% 30%, var(--pink), var(--red-warm));
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 10px rgba(179, 34, 63, 0.25);
+}
+
+.step-sub { font-size: 0.95rem; margin-bottom: 1.3rem; }
+
+/* ---------- step 1: design picker ---------- */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 0.7rem;
+}
+
+.mini-card {
+  display: block;
+  width: 100%;
+  background: var(--white);
+  border: 3px solid var(--btn-border);
+  border-radius: 12px;
+  padding: 0.55rem 0.4rem 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mini-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+
+.mini-card.sel {
+  border-color: var(--pink-deep);
+  background: var(--blush-soft);
+  box-shadow: 0 6px 18px rgba(232, 106, 146, 0.28);
+}
+
+.mini-card .art { padding: 0 0.35rem; }
+
+.mini-card .art svg { width: 100%; height: auto; display: block; }
+
+.mini-card b {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: -0.02em;
+  margin-top: 0.25rem;
+}
+
+.mini-card i {
+  font-family: var(--font-poetic);
+  font-size: 0.72rem;
+  color: var(--red-warm);
+}
+
+/* ---------- step 2: message + voice ---------- */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+.field { margin-bottom: 1.1rem; }
+
+.char-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-top: 0.3rem;
+}
+
+.hint { font-size: 0.87rem; color: var(--ink-faint); margin-bottom: 0.7rem; }
+
+.hint.warn { color: var(--blue-deep); margin-top: 0.7rem; }
+
+.voice-field {
+  border-top: 1px dashed rgba(244, 170, 192, 0.5);
+  padding-top: 1.1rem;
+  margin-bottom: 0;
+}
+
+.voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.rec-timer {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+  font-size: 1.05rem;
+}
+
+.rec-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: recPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+#recBtn.recording {
+  background: linear-gradient(135deg, var(--red-warm), var(--red));
+  color: var(--white);
+}
+
+.voice-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.voice-preview audio { flex: 1 1 220px; height: 40px; }
+
+/* ---------- step 3: share ---------- */
+.weave-error {
+  margin-top: 0.8rem;
+  color: var(--red);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.share-box {
+  margin-top: 1.3rem;
+  background: var(--blush-soft);
+  border: 2px solid rgba(244, 170, 192, 0.45);
+  border-radius: 14px;
+  padding: 1.1rem;
+}
+
+.link-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.link-row input {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  background: var(--white);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.share-actions .btn { font-size: 0.92rem; padding: 0.6rem 1.15rem; }
+
+#linkNote { margin: 0.8rem 0 0; }
+
+/* ---------- preview pane ---------- */
+.create-preview { position: sticky; top: 84px; }
+
+@media (max-width: 920px) { .create-preview { position: static; } }
+
+.preview-card { padding: 1.5rem 1.4rem; text-align: center; }
+
+.preview-art svg { width: 100%; height: auto; display: block; }
+
+.preview-meta h3 { font-size: 1.25rem; }
+
+.preview-meta .poetic { font-size: 1rem; }
+
+.preview-meaning { font-size: 0.88rem; color: var(--ink-faint); margin-top: 0.4rem; }
+
+.preview-note {
+  margin-top: 1.1rem;
+  border-top: 1px dashed rgba(244, 170, 192, 0.5);
+  padding-top: 1rem;
+  min-height: 4.4rem;
+}
+
+.preview-to, .preview-from {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.preview-msg {
+  font-size: 1.02rem;
+  margin: 0.45rem 0;
+  overflow-wrap: anywhere;
+}
+
+.preview-caption {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+  margin-top: 0.8rem;
+}

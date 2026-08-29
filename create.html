@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share a rakhi — sharearakhi</title>
+  <meta name="description" content="Choose one of 25 intricate rakhi designs, weave in your words or your voice, and send a thread that distance cannot cut.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fraunces:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/create.css">
+</head>
+<body class="create-page">
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html" aria-label="sharearakhi home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#ffdce6"/>
+        <g fill="#e86a92">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/><ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/><ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <g fill="#f490ae" transform="rotate(45 32 32)">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/><ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/><ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <circle cx="32" cy="32" r="11" fill="#b3223f" stroke="#d9a441" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#fdf4f6"/>
+      </svg>
+      sharearakhi
+    </a>
+    <div class="nav-links">
+      <a class="nav-plain" href="index.html#gallery">The rakhis</a>
+      <a class="btn btn-soft" href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <header class="create-head">
+    <div class="wrap">
+      <h1>Share a <span class="poetic">rakhi</span></h1>
+      <p>Three small steps — then a thread travels the world in a heartbeat.</p>
+    </div>
+  </header>
+
+  <main class="wrap create-layout">
+    <div class="create-steps">
+
+      <section class="card step" id="step1">
+        <h2><span class="step-num">1</span> Choose the rakhi</h2>
+        <p class="step-sub">Each one carries its own meaning. Pick the one that feels like them.</p>
+        <div class="mini-grid" id="miniGrid" role="radiogroup" aria-label="Rakhi designs"></div>
+      </section>
+
+      <section class="card step" id="step2">
+        <h2><span class="step-num">2</span> Weave in your heart</h2>
+        <p class="step-sub">Your words are tied into the rakhi itself — no accounts, no servers.</p>
+
+        <div class="field-row">
+          <div>
+            <label for="toName">For</label>
+            <input type="text" id="toName" maxlength="40" placeholder="their name" autocomplete="off">
+          </div>
+          <div>
+            <label for="fromName">From</label>
+            <input type="text" id="fromName" maxlength="40" placeholder="your name" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Your words</label>
+          <textarea id="message" rows="4" maxlength="800"
+            placeholder="Dear bhaiya… every year this thread finds you, wherever you are."></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 800</div>
+        </div>
+
+        <div class="field voice-field" id="voiceField">
+          <label>…or your voice</label>
+          <p class="hint">A few spoken seconds can carry what pages cannot. Up to 20 seconds.</p>
+          <div class="voice-controls">
+            <button type="button" class="btn btn-soft" id="recBtn">🎙️ Record</button>
+            <span class="rec-timer" id="recTimer" hidden>0:00</span>
+            <span class="rec-dot" id="recDot" hidden aria-hidden="true"></span>
+          </div>
+          <div class="voice-preview" id="voicePreview" hidden>
+            <audio id="voiceAudio" controls></audio>
+            <button type="button" class="btn btn-ghost" id="voiceRemove">Remove</button>
+          </div>
+          <p class="hint warn" id="voiceNote" hidden>Voice notes weave a much longer link — it travels best over WhatsApp, Telegram or email.</p>
+        </div>
+      </section>
+
+      <section class="card step" id="step3">
+        <h2><span class="step-num">3</span> Send the thread</h2>
+        <p class="step-sub">The whole rakhi — design, words, voice — lives inside this one link.</p>
+        <button type="button" class="btn btn-primary btn-big" id="weaveBtn">🪢 Weave the link</button>
+        <p class="weave-error" id="weaveError" hidden></p>
+
+        <div class="share-box" id="shareBox" hidden>
+          <div class="link-row">
+            <input type="text" id="shareLink" readonly aria-label="Your rakhi link">
+            <button type="button" class="btn btn-soft" id="copyBtn">Copy</button>
+          </div>
+          <div class="share-actions">
+            <a class="btn btn-soft" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-blue" id="mailBtn">Email</a>
+            <button type="button" class="btn btn-soft" id="nativeShareBtn" hidden>Share…</button>
+            <a class="btn btn-ghost" id="previewBtn" target="_blank" rel="noopener">See it unfurl ↗</a>
+          </div>
+          <p class="hint" id="linkNote"></p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="create-preview" aria-label="Live preview">
+      <div class="card preview-card">
+        <div class="preview-art" id="previewArt"></div>
+        <div class="preview-meta">
+          <h3 id="previewName">Gulaab</h3>
+          <span class="poetic" id="previewTitle">Rose of the Heart</span>
+          <p class="preview-meaning" id="previewMeaning"></p>
+        </div>
+        <div class="preview-note">
+          <p class="preview-to" id="previewTo"></p>
+          <p class="preview-msg poetic" id="previewMsg"></p>
+          <p class="preview-from" id="previewFrom"></p>
+        </div>
+      </div>
+      <p class="preview-caption">This is how it begins — the unfurling is theirs to see.</p>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="poetic">“A silent vow made tangible.”</span>
+      <p class="footer-small">Nothing is uploaded or stored — your message travels inside the link itself.</p>
+    </div>
+  </footer>
+
+  <script src="js/rakhi.js"></script>
+  <script src="js/payload.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/create.js"></script>
+</body>
+</html>
