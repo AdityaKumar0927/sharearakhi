@@ -1,0 +1,374 @@
+/* ============================================================
+   sharearakhi — design system
+   Woven with love. A silent vow made tangible.
+   Palette: light pink · red · white · touches of light blue
+   ============================================================ */
+
+:root {
+  --blush:        #ffdce6;
+  --blush-soft:   #ffeef3;
+  --blush-deep:   #f7b6c9;
+  --pink:         #f490ae;
+  --pink-deep:    #e86a92;
+  --red:          #b3223f;
+  --red-warm:     #d9536f;
+  --red-deep:     #8f1631;
+  --white:        #fffafb;
+  --ivory:        #fff4f6;
+  --blue:         #d8ecfa;
+  --blue-mid:     #a8cfe8;
+  --blue-deep:    #6fa8cc;
+  --gold:         #d9a441;
+  --gold-soft:    #e6c37c;
+  --ink:          #58252f;
+  --ink-soft:     #8a5560;
+  --ink-faint:    #b98a95;
+
+  /* the warm 50%-opacity light pink border every button wears */
+  --btn-border:   rgba(244, 170, 192, 0.5);
+
+  --font-body:    'Quicksand', 'Segoe UI', system-ui, sans-serif;
+  --font-poetic:  'Fraunces', 'Georgia', serif;
+
+  --shadow-soft:  0 10px 30px rgba(179, 34, 63, 0.08);
+  --shadow-lift:  0 16px 40px rgba(179, 34, 63, 0.14);
+  --radius-card:  18px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.02em;          /* soft, tight tracking */
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  letter-spacing: -0.035em;         /* tighter still for headings */
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+
+p { color: var(--ink-soft); }
+
+a { color: var(--red-warm); text-decoration: none; }
+
+.poetic {
+  font-family: var(--font-poetic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--red-warm);
+}
+
+::selection { background: var(--blush-deep); color: var(--red-deep); }
+
+/* ---------- buttons ----------
+   every button: warm 50% light-pink border, a little thick,
+   corners rounded only lightly */
+.btn,
+button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-size: 1rem;
+  border: 3px solid var(--btn-border);
+  border-radius: 9px;
+  padding: 0.78rem 1.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+              border-color 0.22s ease, background 0.22s ease;
+  background: var(--white);
+  color: var(--red);
+}
+
+.btn:hover, button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(244, 170, 192, 0.8);
+}
+
+.btn:active, button:active { transform: translateY(0); }
+
+.btn:focus-visible, button:focus-visible {
+  outline: 3px solid var(--blue-mid);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--red-warm), var(--red));
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+}
+
+.btn-soft {
+  background: linear-gradient(135deg, var(--blush-soft), var(--blush));
+  color: var(--red);
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #eef7fd, var(--blue));
+  color: var(--blue-deep);
+}
+
+.btn-ghost { background: transparent; }
+
+.btn-big { font-size: 1.1rem; padding: 0.95rem 2.2rem; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem clamp(1.2rem, 5vw, 3.5rem);
+  background: rgba(255, 250, 251, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(244, 170, 192, 0.25);
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-brand svg { display: block; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 2.5vw, 1.8rem);
+}
+
+.nav-links a:not(.btn) {
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:not(.btn):hover { color: var(--red); }
+
+@media (max-width: 640px) {
+  .nav-links a.nav-plain { display: none; }
+}
+
+/* ---------- layout helpers ---------- */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(1.2rem, 5vw, 2.5rem);
+}
+
+.section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+
+.section-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.section-head .eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+  background: var(--blush-soft);
+  border: 1px solid rgba(244, 170, 192, 0.4);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-head p { margin-top: 0.8rem; font-size: 1.08rem; }
+
+/* ---------- cards ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid rgba(244, 170, 192, 0.35);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- inputs ---------- */
+input[type="text"],
+textarea {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--ivory);
+  border: 2px solid rgba(244, 170, 192, 0.4);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  width: 100%;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: var(--white);
+}
+
+input::placeholder, textarea::placeholder { color: var(--ink-faint); }
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+  color: var(--ink);
+}
+
+/* ---------- footer ---------- */
+.footer {
+  background: linear-gradient(180deg, var(--white), var(--blush-soft));
+  border-top: 1px solid rgba(244, 170, 192, 0.3);
+  padding: 3rem 0 2.2rem;
+  text-align: center;
+}
+
+.footer .poetic { font-size: 1.25rem; }
+
+.footer-small {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+.footer-links {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------- feedback widget ---------- */
+.fb-fab {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 90;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;          /* the one deliberately round exception */
+  border: 3px solid var(--btn-border);
+  background: linear-gradient(135deg, var(--red-warm), var(--red));
+  color: var(--white);
+  font-size: 1.45rem;
+  box-shadow: var(--shadow-lift);
+}
+
+.fb-fab:hover { transform: translateY(-3px) scale(1.04); }
+
+.fb-panel {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 5.6rem;
+  z-index: 95;
+  width: min(340px, calc(100vw - 2.8rem));
+  background: var(--white);
+  border: 2px solid rgba(244, 170, 192, 0.45);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lift);
+  padding: 1.3rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fb-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.fb-panel h3 { margin-bottom: 0.2rem; }
+
+.fb-panel .fb-sub {
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.fb-emojis {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.fb-emoji {
+  font-size: 1.35rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--ivory);
+  border: 3px solid var(--btn-border);
+  border-radius: 9px;
+  line-height: 1;
+}
+
+.fb-emoji.picked {
+  background: var(--blush);
+  border-color: var(--pink);
+  transform: scale(1.08);
+}
+
+.fb-panel textarea {
+  resize: none;
+  height: 84px;
+  font-size: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.fb-send { width: 100%; }
+
+.fb-thanks {
+  text-align: center;
+  padding: 1.2rem 0.4rem;
+}
+
+.fb-thanks .big { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
