@@ -83,7 +83,7 @@
     var strokeC = L.stroke || shade(L.f[0], -0.28);
     for (var i = 0; i < n; i++) {
       var a = rot + i * step;
-      body += '<g class="rk-petal" style="--i:' + i + '" transform="rotate(' + N(a) + ' ' + N(cx) + ' ' + N(cy) + ')">' +
+      body += '<g class="rk-petal" style="--i:' + i + '" transform="rotate(' + N(a) + ' ' + N(cx) + ' ' + N(cy) + ')"><g class="rk-petal-in">' +
         '<path d="' + path + '" fill="url(#' + uid + 'p' + li + (i % 2) + ')" stroke="' + strokeC + '" stroke-width="1.1" stroke-opacity="0.85"/>';
       if (L.vein !== false) {
         body += '<path d="M' + N(cx) + ' ' + N(cy - r0 - 2) + ' L' + N(cx) + ' ' + N(cy - r1 + (r1 - r0) * 0.22) + '" ' +
@@ -92,9 +92,9 @@
       if (L.tips) {
         body += '<circle cx="' + N(cx) + '" cy="' + N(cy - r1 + 3.5) + '" r="2.6" fill="' + (L.tips === 'gold' ? GL : PEARL) + '" stroke="' + shade(L.tips === 'gold' ? GL : PEARL, -0.25) + '" stroke-width="0.7"/>';
       }
-      body += '</g>';
+      body += '</g></g>';
     }
-    return { defs: defs, body: '<g class="rk-ring rk-ring-' + li + '">' + body + '</g>' };
+    return { defs: defs, body: '<g class="rk-ring rk-ring-petals rk-ring-' + li + '">' + body + '</g>' };
   }
 
   function paintRays(d, uid, li, cx, cy, R, L) {
@@ -107,7 +107,7 @@
         '<polygon points="' + N(cx - t) + ',' + N(cy - r0) + ' ' + N(cx + t) + ',' + N(cy - r0) + ' ' + N(cx) + ',' + N(cy - r1) + '" ' +
         'fill="' + c + '" stroke="' + shade(c, -0.22) + '" stroke-width="0.6"/></g>';
     }
-    return { defs: '', body: '<g class="rk-ring rk-ring-' + li + '">' + body + '</g>' };
+    return { defs: '', body: '<g class="rk-ring rk-ring-rays rk-ring-' + li + '">' + body + '</g>' };
   }
 
   function paintZigzag(d, uid, li, cx, cy, R, L) {
@@ -321,10 +321,10 @@
 
     function cordSide() {
       var s = '<g class="rk-cord">' +
-        '<path class="rk-cord-line" d="' + route + '" fill="none" stroke="' + dark + '" stroke-width="7.5" stroke-linecap="round"/>' +
-        '<path class="rk-cord-line" d="' + route + '" fill="none" stroke="' + tc + '" stroke-width="4.6" stroke-linecap="round"/>' +
-        '<path class="rk-cord-line" d="' + route + '" fill="none" stroke="' + lite + '" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.85"/>' +
-        '<path class="rk-cord-line" d="' + route + '" fill="none" stroke="' + G + '" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.5 11" opacity="0.9"/>';
+        '<path class="rk-cord-draw" pathLength="1" d="' + route + '" fill="none" stroke="' + dark + '" stroke-width="7.5" stroke-linecap="round"/>' +
+        '<path class="rk-cord-draw" pathLength="1" d="' + route + '" fill="none" stroke="' + tc + '" stroke-width="4.6" stroke-linecap="round"/>' +
+        '<path class="rk-cord-dash" d="' + route + '" fill="none" stroke="' + lite + '" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.85"/>' +
+        '<path class="rk-cord-dash" d="' + route + '" fill="none" stroke="' + G + '" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.5 11" opacity="0.9"/>';
       /* beads threaded on the cord */
       s += '<circle cx="' + N(endX + 108) + '" cy="' + N(ty + 9) + '" r="6.5" fill="' + G + '" stroke="' + GD + '" stroke-width="1"/>' +
            '<circle cx="' + N(endX + 88) + '" cy="' + N(ty - 4) + '" r="5" fill="' + PEARL + '" stroke="' + shade(PEARL, -0.2) + '" stroke-width="1"/>';

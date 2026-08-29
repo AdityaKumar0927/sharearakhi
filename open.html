@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A rakhi has arrived — sharearakhi</title>
+  <meta name="description" content="Someone has sent you a rakhi — woven with love, carried by a link. Untie the knot and watch it unfurl.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fraunces:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/open.css">
+</head>
+<body class="open-page">
+
+  <nav class="nav" aria-label="Main">
+    <a class="nav-brand" href="index.html" aria-label="sharearakhi home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#ffdce6"/>
+        <g fill="#e86a92">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/><ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/><ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <g fill="#f490ae" transform="rotate(45 32 32)">
+          <ellipse cx="32" cy="16" rx="6" ry="10"/><ellipse cx="32" cy="48" rx="6" ry="10"/>
+          <ellipse cx="16" cy="32" rx="10" ry="6"/><ellipse cx="48" cy="32" rx="10" ry="6"/>
+        </g>
+        <circle cx="32" cy="32" r="11" fill="#b3223f" stroke="#d9a441" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="3.5" fill="#fdf4f6"/>
+      </svg>
+      sharearakhi
+    </a>
+    <div class="nav-links">
+      <a class="btn btn-soft" href="create.html">Make your own</a>
+    </div>
+  </nav>
+
+  <main class="open-stage">
+
+    <section class="arrival" id="arrival">
+      <div class="bundle" id="bundle" aria-hidden="true"></div>
+      <h1>A rakhi has arrived</h1>
+      <p class="arrival-sub" id="arrivalSub">Someone has tied a thread across the miles, just for you.</p>
+      <button type="button" class="btn btn-primary btn-big" id="untieBtn">🪢 Untie the knot</button>
+      <p class="arrival-hint poetic">“A silent vow made tangible.”</p>
+    </section>
+
+    <section class="unfurl-scene" id="scene" hidden>
+      <div class="stage-art" id="stageArt" aria-label="Your rakhi, unfurling"></div>
+
+      <div class="msg-card card" id="msgCard">
+        <div class="msg-ribbon" aria-hidden="true"></div>
+        <p class="msg-to" id="msgTo"></p>
+        <p class="msg-text poetic" id="msgText"></p>
+
+        <div class="voice-box" id="voiceBox" hidden>
+          <button type="button" class="voice-play" id="voicePlay" aria-label="Play voice note">▶</button>
+          <div class="voice-meta">
+            <span class="voice-label">Their voice, tied in</span>
+            <div class="eq" id="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <span class="voice-time" id="voiceTime"></span>
+        </div>
+
+        <p class="msg-from" id="msgFrom"></p>
+        <div class="msg-meaning" id="msgMeaning"></div>
+      </div>
+
+      <div class="after-actions" id="afterActions">
+        <a class="btn btn-primary" id="sendBackBtn" href="create.html">Send one back 🪢</a>
+        <a class="btn btn-soft" href="index.html">What is sharearakhi?</a>
+      </div>
+    </section>
+
+    <section class="tangled" id="tangled" hidden>
+      <div class="bundle sad" aria-hidden="true"></div>
+      <h1>This thread seems tangled</h1>
+      <p>The link may have been trimmed along the way. Ask them to send it again — some threads deserve a second knot.</p>
+      <a class="btn btn-primary" href="create.html">Weave a new rakhi</a>
+    </section>
+
+    <div id="confetti" aria-hidden="true"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span class="poetic">“Woven with love. Every knot, a promise.”</span>
+      <p class="footer-small">sharearakhi — send a rakhi to someone you love, anywhere in the world.</p>
+    </div>
+  </footer>
+
+  <script src="js/rakhi.js"></script>
+  <script src="js/payload.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/open.js"></script>
+</body>
+</html>
