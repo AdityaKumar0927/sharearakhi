@@ -21,7 +21,7 @@
       '<h3>How does this feel?</h3>' +
       '<p class="fb-sub">A word from you keeps the thread warm.</p>' +
       '<div class="fb-emojis" role="group" aria-label="Pick a reaction">' +
-        EMOJIS.map(function (e, i) {
+        EMOJIS.map(function (e) {
           return '<button type="button" class="fb-emoji" data-emoji="' + e + '" aria-label="React with ' + e + '" aria-pressed="false">' + e + '</button>';
         }).join('') +
       '</div>' +
@@ -29,27 +29,42 @@
       '<button type="button" class="btn btn-primary fb-send">Send it with love</button>' +
     '</div>' +
     '<div class="fb-thanks" hidden>' +
-      '<span class="big">🪢</span>' +
-      '<h3>Thank you</h3>' +
-      '<p class="fb-sub">Your note means more than you know.</p>' +
+      '<span class="big">💌</span>' +
+      '<h3>Almost there</h3>' +
+      '<p class="fb-sub">Your email app should have opened with your note — press send there and it reaches us. Your words are kept here in case it didn’t.</p>' +
     '</div>';
 
   document.body.appendChild(fab);
   document.body.appendChild(panel);
+  if ('inert' in panel) { panel.inert = true; }
 
   var picked = '';
 
-  fab.addEventListener('click', function () {
-    var open = panel.classList.toggle('open');
+  function setOpen(open) {
+    panel.classList.toggle('open', open);
+    if ('inert' in panel) { panel.inert = !open; }
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
     fab.textContent = open ? '✕' : '❤️';
+    if (open) {
+      panel.querySelector('.fb-form').hidden = false;
+      panel.querySelector('.fb-thanks').hidden = true;
+    }
+  }
+
+  fab.addEventListener('click', function () {
+    setOpen(!panel.classList.contains('open'));
   });
 
   document.addEventListener('click', function (e) {
     if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== fab) {
-      panel.classList.remove('open');
-      fab.setAttribute('aria-expanded', 'false');
-      fab.textContent = '❤️';
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) {
+      setOpen(false);
+      fab.focus();
     }
   });
 
@@ -82,22 +97,9 @@
     location.href = 'mailto:' + FEEDBACK_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
+    /* the note is deliberately NOT cleared — mailto may not have worked,
+       and their words should still be here if they come back */
     panel.querySelector('.fb-form').hidden = true;
     panel.querySelector('.fb-thanks').hidden = false;
-    setTimeout(function () {
-      panel.classList.remove('open');
-      fab.setAttribute('aria-expanded', 'false');
-      fab.textContent = '❤️';
-      setTimeout(function () {
-        panel.querySelector('.fb-form').hidden = false;
-        panel.querySelector('.fb-thanks').hidden = true;
-        panel.querySelector('.fb-text').value = '';
-        picked = '';
-        panel.querySelectorAll('.fb-emoji').forEach(function (b) {
-          b.classList.remove('picked');
-          b.setAttribute('aria-pressed', 'false');
-        });
-      }, 400);
-    }, 2600);
   });
 })();

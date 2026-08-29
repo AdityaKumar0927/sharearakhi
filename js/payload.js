@@ -35,12 +35,16 @@
   function encode(obj) {
     var json = JSON.stringify(obj);
     var raw = new TextEncoder().encode(json);
-    if (typeof CompressionStream === 'undefined') {
-      return Promise.resolve('0~' + bytesToB64url(raw));
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        /* some older engines have CompressionStream but not 'deflate-raw' —
+           the constructor throws synchronously, so fall through to plain */
+        return pipe(raw, CompressionStream, 'deflate-raw').then(function (packed) {
+          return '1~' + bytesToB64url(packed);
+        });
+      } catch (e) { /* fall through */ }
     }
-    return pipe(raw, CompressionStream, 'deflate-raw').then(function (packed) {
-      return '1~' + bytesToB64url(packed);
-    });
+    return Promise.resolve('0~' + bytesToB64url(raw));
   }
 
   function decode(str) {

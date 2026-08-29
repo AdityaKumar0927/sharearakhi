@@ -46,7 +46,7 @@
 
   /* essence card icons — tiny live rakhis */
   document.querySelectorAll('[data-rakhi]').forEach(function (el) {
-    Rakhi.renderInto(el, el.getAttribute('data-rakhi'), { label: '' });
+    Rakhi.renderInto(el, el.getAttribute('data-rakhi'), { decorative: true });
   });
 
   /* gallery */
@@ -54,7 +54,7 @@
   if (grid) {
     var cards = Rakhi.DESIGNS.map(function (d) {
       return '<a class="card rakhi-card reveal" href="create.html?design=' + d.id + '" aria-label="Send the ' + d.name + ' rakhi">' +
-        '<div class="art">' + Rakhi.render(d) + '</div>' +
+        '<div class="art">' + Rakhi.render(d, { decorative: true }) + '</div>' +
         '<h3>' + d.name + '</h3>' +
         '<span class="title">' + d.title + '</span>' +
         '<p class="meaning">' + d.meaning + '</p>' +

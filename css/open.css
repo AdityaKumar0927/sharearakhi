@@ -58,6 +58,8 @@
   text-align: center;
 }
 
+.unfurl-scene:focus { outline: none; }
+
 .stage-art { width: 100%; }
 
 .stage-art svg { width: 100%; height: auto; display: block; }
@@ -75,6 +77,11 @@
 .unfurl .rk-cord-dash {
   opacity: 0;
   animation: softIn 0.9s ease forwards 1.55s;
+}
+
+.unfurl .rk-cord-bead {
+  opacity: 0;
+  animation: softIn 0.6s ease forwards 1.35s;
 }
 
 .unfurl .rk-tassel {
@@ -127,21 +134,24 @@
 
 @keyframes rayOut { to { transform: none; opacity: 1; } }
 
-/* --- flat rings settle in --- */
+/* --- flat rings settle in ---
+   the animation shorthand resets animation-delay, so the stagger
+   rides in on a custom property the shorthand cannot touch */
 .unfurl .rk-ring:not(.rk-ring-petals):not(.rk-ring-rays) {
   transform-box: fill-box;
   transform-origin: center;
   transform: scale(0.5) rotate(-40deg);
   opacity: 0;
   animation: ringIn 0.8s cubic-bezier(0.25, 1.2, 0.45, 1) forwards;
+  animation-delay: var(--ring-delay, 1.25s);
 }
 
-.unfurl .rk-ring-0 { animation-delay: 1.25s; }
-.unfurl .rk-ring-1 { animation-delay: 1.45s; }
-.unfurl .rk-ring-2 { animation-delay: 1.65s; }
-.unfurl .rk-ring-3 { animation-delay: 1.85s; }
-.unfurl .rk-ring-4 { animation-delay: 2.0s; }
-.unfurl .rk-ring-5 { animation-delay: 2.1s; }
+.unfurl .rk-ring-0 { --ring-delay: 1.25s; }
+.unfurl .rk-ring-1 { --ring-delay: 1.45s; }
+.unfurl .rk-ring-2 { --ring-delay: 1.65s; }
+.unfurl .rk-ring-3 { --ring-delay: 1.85s; }
+.unfurl .rk-ring-4 { --ring-delay: 2.0s; }
+.unfurl .rk-ring-5 { --ring-delay: 2.1s; }
 
 @keyframes ringIn { to { transform: none; opacity: 1; } }
 
@@ -183,8 +193,9 @@
 @keyframes twinkle {
   0%   { opacity: 0; transform: scale(0.5) rotate(0deg); }
   22%  { opacity: 1; transform: scale(1.15) rotate(18deg); }
-  55%  { opacity: 0.45; transform: scale(0.85) rotate(30deg); }
-  100% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+  55%  { opacity: 0.45; transform: scale(0.85) rotate(40deg); }
+  80%  { opacity: 0.9; transform: scale(1.05) rotate(65deg); }
+  100% { opacity: 0; transform: scale(0.5) rotate(90deg); }
 }
 
 /* ---------- confetti petals ---------- */
@@ -216,13 +227,14 @@
   padding: 2.1rem 2rem 1.7rem;
   text-align: center;
   opacity: 0;
+  pointer-events: none;
   transform: perspective(900px) rotateX(-68deg);
   transform-origin: top center;
   transition: opacity 0.9s ease, transform 1s cubic-bezier(0.28, 1.2, 0.42, 1);
   background: linear-gradient(180deg, var(--white), var(--ivory));
 }
 
-.msg-card.show { opacity: 1; transform: none; }
+.msg-card.show { opacity: 1; pointer-events: auto; transform: none; }
 
 .msg-ribbon {
   position: absolute;
@@ -328,11 +340,12 @@
   gap: 0.8rem;
   margin-top: 1.6rem;
   opacity: 0;
+  pointer-events: none;
   transform: translateY(10px);
   transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
 }
 
-.after-actions.show { opacity: 1; transform: none; }
+.after-actions.show { opacity: 1; pointer-events: auto; transform: none; }
 
 /* ---------- tangled ---------- */
 .tangled { text-align: center; max-width: 520px; }
@@ -346,6 +359,7 @@
 /* ---------- reduced motion: everything simply appears ---------- */
 @media (prefers-reduced-motion: reduce) {
   .unfurl .rk-cord-draw { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+  .unfurl .rk-cord-bead,
   .unfurl .rk-cord-dash, .unfurl .rk-tassel, .unfurl .rk-medallion,
   .unfurl .rk-petal-in, .unfurl .rk-ray polygon,
   .unfurl .rk-ring:not(.rk-ring-petals):not(.rk-ring-rays),

@@ -16,8 +16,8 @@
   /* ---------- step 1: design picker ---------- */
   var grid = $('miniGrid');
   grid.innerHTML = Rakhi.DESIGNS.map(function (d) {
-    return '<button type="button" class="mini-card" role="radio" aria-checked="false" data-id="' + d.id + '">' +
-      '<div class="art">' + Rakhi.render(d) + '</div>' +
+    return '<button type="button" class="mini-card" role="radio" aria-checked="false" tabindex="-1" data-id="' + d.id + '">' +
+      '<div class="art">' + Rakhi.render(d, { decorative: true }) + '</div>' +
       '<b>' + d.name + '</b><i>' + d.title + '</i></button>';
   }).join('');
 
@@ -29,6 +29,7 @@
       var on = c.getAttribute('data-id') === id;
       c.classList.toggle('sel', on);
       c.setAttribute('aria-checked', on ? 'true' : 'false');
+      c.setAttribute('tabindex', on ? '0' : '-1');
     });
     Rakhi.renderInto($('previewArt'), id, { threads: true });
     $('previewName').textContent = d.name;
@@ -40,6 +41,24 @@
   grid.addEventListener('click', function (e) {
     var card = e.target.closest('.mini-card');
     if (card) { selectDesign(card.getAttribute('data-id')); }
+  });
+
+  /* roving tabindex: one tab stop, arrows walk the designs */
+  grid.addEventListener('keydown', function (e) {
+    var delta = 0;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { delta = 1; }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { delta = -1; }
+    else if (e.key === 'Home') { delta = -Infinity; }
+    else if (e.key === 'End') { delta = Infinity; }
+    else { return; }
+    e.preventDefault();
+    var n = Rakhi.DESIGNS.length;
+    var idx = Rakhi.DESIGNS.findIndex(function (d) { return d.id === state.design; });
+    var next = delta === -Infinity ? 0 : delta === Infinity ? n - 1 : (idx + delta + n) % n;
+    var id = Rakhi.DESIGNS[next].id;
+    selectDesign(id);
+    var el = grid.querySelector('[data-id="' + id + '"]');
+    if (el) { el.focus(); }
   });
 
   /* ---------- step 2: words ---------- */
@@ -145,7 +164,6 @@
           if (s >= MAX_SECONDS) { stopRecording(); }
         }, 200);
       }).catch(function () {
-        $('weaveError').hidden = true;
         alert('We could not reach your microphone — your written words will carry it all.');
       });
     });
@@ -167,15 +185,13 @@
 
     if (!to || !fr) {
       err.textContent = 'Tell us who it is for, and who it is from — names matter on a rakhi.';
-      err.hidden = false;
       return;
     }
     if (!m && !state.audioB64) {
       err.textContent = 'Weave something in first — a few words, or a few spoken seconds.';
-      err.hidden = false;
       return;
     }
-    err.hidden = true;
+    err.textContent = '';
 
     var payload = { v: 1, d: state.design, to: to, fr: fr };
     if (m) { payload.m = m; }
@@ -193,14 +209,23 @@
 
       var d = Rakhi.get(state.design);
       var shareText = '🪢 A rakhi for you, ' + to + ' — woven with love. Untie it here: ';
-      $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + link);
-      $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A rakhi for you, ' + to + ' 🪢') +
-        '&body=' + encodeURIComponent(shareText + '\n\n' + link);
+      var hasVoice = !!payload.a;
+
+      /* voice links are ~40-55K chars — far beyond what a mailto: or
+         wa.me GET URL can carry, so those one-tap buttons only appear
+         for text rakhis; voice rakhis go copy-and-paste */
+      $('waBtn').hidden = hasVoice;
+      $('mailBtn').hidden = hasVoice;
+      if (!hasVoice) {
+        $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + link);
+        $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A rakhi for you, ' + to + ' 🪢') +
+          '&body=' + encodeURIComponent(shareText + '\n\n' + link);
+      }
       $('previewBtn').href = link;
 
       var note = 'The ' + d.name + ' rakhi is woven in. ';
-      if (link.length > 8000) {
-        note += 'This link is long (it carries your voice) — WhatsApp, Telegram and email carry it beautifully.';
+      if (hasVoice) {
+        note += 'Because it carries your voice, the link is long — tap Copy and paste it into WhatsApp, Telegram or an email; pasted as a message, it arrives beautifully.';
       } else {
         note += 'Nothing is stored anywhere — the whole rakhi lives in this link.';
       }
@@ -216,7 +241,6 @@
       $('shareBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }).catch(function () {
       err.textContent = 'Something tangled while weaving the link. Please try again.';
-      err.hidden = false;
     });
   });
 
@@ -224,7 +248,11 @@
     var input = $('shareLink');
     var done = function () {
       $('copyBtn').textContent = 'Copied ❤';
-      setTimeout(function () { $('copyBtn').textContent = 'Copy'; }, 1800);
+      $('copyStatus').textContent = 'Link copied to clipboard';
+      setTimeout(function () {
+        $('copyBtn').textContent = 'Copy';
+        $('copyStatus').textContent = '';
+      }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(input.value).then(done, function () {

@@ -24,25 +24,20 @@
   var tangledBundle = document.querySelector('.tangled .bundle');
   if (tangledBundle) { tangledBundle.innerHTML = bundleSvg(); }
 
-  function showTangled() {
+  function showTangled(unsupported) {
     $('arrival').hidden = true;
     $('scene').hidden = true;
+    if (unsupported) {
+      $('tangledText').textContent =
+        'This browser is a little too old to untie this rakhi — open the link in an up-to-date browser like Chrome, Edge, Firefox, or Safari, and it will bloom.';
+    }
     $('tangled').hidden = false;
   }
 
-  var hash = location.hash || '';
-  var m = hash.match(/#r=(.+)$/);
-  if (!m) { showTangled(); return; }
-
-  Payload.decode(m[1]).then(function (p) {
-    if (!p || !p.to || !p.fr || (!p.m && !p.a)) { showTangled(); return; }
-    var design = Rakhi.get(p.d) || Rakhi.DESIGNS[0];
-
-    document.title = 'A rakhi for ' + p.to + ' — sharearakhi';
-    $('arrivalSub').innerHTML = 'For <b>' + esc(p.to) + '</b> — from <b>' + esc(p.fr) + '</b>, woven with love.';
-
-    $('untieBtn').addEventListener('click', function () { untie(p, design); });
-  }).catch(showTangled);
+  function isUnsupportedError(err) {
+    if (typeof DecompressionStream === 'undefined') { return true; }
+    return !!(err && /unwrap|deflate/i.test(String(err.message || err)));
+  }
 
   function esc(s) {
     var d = document.createElement('div');
@@ -50,10 +45,49 @@
     return d.innerHTML;
   }
 
+  var hash = location.hash || '';
+  var m = hash.match(/#r=(.+)$/);
+  if (!m) { showTangled(false); return; }
+
+  /* the untie button works from the first moment — if the payload is
+     still decoding (large voice notes), the click waits for it */
+  var decoded = null;
+  var wantUntie = false;
+
+  $('untieBtn').addEventListener('click', function () {
+    if (decoded) {
+      untie(decoded.p, decoded.design);
+    } else {
+      wantUntie = true;
+      $('untieBtn').textContent = 'Untying…';
+    }
+  });
+
+  Payload.decode(m[1]).then(function (p) {
+    if (!p || !p.to || !p.fr || (!p.m && !p.a)) { showTangled(false); return; }
+    var design = Rakhi.get(p.d) || Rakhi.DESIGNS[0];
+    decoded = { p: p, design: design };
+
+    document.title = 'A rakhi for ' + p.to + ' — sharearakhi';
+    $('arrivalSub').innerHTML = 'For <b>' + esc(p.to) + '</b> — from <b>' + esc(p.fr) + '</b>, woven with love.';
+
+    if (wantUntie) { untie(p, design); }
+  }).catch(function (err) {
+    showTangled(isUnsupportedError(err));
+  });
+
   function untie(p, design) {
     $('arrival').hidden = true;
     var scene = $('scene');
     scene.hidden = false;
+
+    /* keep keyboard and screen-reader context on the new content */
+    scene.setAttribute('tabindex', '-1');
+    scene.focus({ preventScroll: true });
+
+    var msgCard = $('msgCard');
+    var afterActions = $('afterActions');
+    if ('inert' in msgCard) { msgCard.inert = true; afterActions.inert = true; }
 
     var stage = $('stageArt');
     Rakhi.renderInto(stage, design, { threads: true, label: design.name + ' rakhi from ' + p.fr });
@@ -63,20 +97,23 @@
     $('msgText').textContent = p.m || '';
     $('msgText').hidden = !p.m;
     $('msgFrom').textContent = '— ' + p.fr + ', with love';
-    $('msgMeaning').innerHTML = '<b>' + design.name + ' · ' + design.title + '</b><br>' + design.meaning;
+    $('msgMeaning').innerHTML = '<b>' + esc(design.name) + ' · ' + esc(design.title) + '</b><br>' + esc(design.meaning);
 
     if (p.a) { setupVoice(p); }
 
     var bloomMs = reduced ? 0 : 3000;
     setTimeout(function () {
-      $('msgCard').classList.add('show');
-      setTimeout(function () { $('afterActions').classList.add('show'); }, reduced ? 0 : 500);
+      if ('inert' in msgCard) { msgCard.inert = false; }
+      msgCard.classList.add('show');
+      setTimeout(function () {
+        if ('inert' in afterActions) { afterActions.inert = false; }
+        afterActions.classList.add('show');
+      }, reduced ? 0 : 500);
     }, bloomMs);
 
     if (!reduced) { setTimeout(confetti, 1100); }
 
-    var back = $('sendBackBtn');
-    back.href = 'create.html?design=' + design.id;
+    $('sendBackBtn').href = 'create.html?design=' + design.id;
   }
 
   /* ---------- voice note ---------- */
@@ -88,28 +125,54 @@
       for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
     } catch (e) { return; }
 
-    var blob = new Blob([bytes], { type: p.am || 'audio/webm' });
-    var url = URL.createObjectURL(blob);
-    var audio = new Audio(url);
+    var mime = p.am || 'audio/webm';
     var box = $('voiceBox');
     var play = $('voicePlay');
     var eq = $('eq');
     box.hidden = false;
+
+    function voiceUnplayable() {
+      play.disabled = true;
+      play.textContent = '♡';
+      box.querySelector('.voice-label').textContent =
+        'A voice note is tied in, but this browser cannot play its format — try opening the link in Chrome.';
+      $('voiceTime').textContent = '';
+    }
+
+    var probe = document.createElement('audio');
+    if (probe.canPlayType && probe.canPlayType(mime) === '' && probe.canPlayType(mime.split(';')[0]) === '') {
+      voiceUnplayable();
+      return;
+    }
+
+    var blob = new Blob([bytes], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var audio = new Audio(url);
     if (p.as) { $('voiceTime').textContent = '0:' + ('0' + p.as).slice(-2); }
 
+    audio.addEventListener('error', voiceUnplayable);
+
     play.addEventListener('click', function () {
-      if (audio.paused) { audio.play(); } else { audio.pause(); }
+      if (audio.paused) {
+        var attempt = audio.play();
+        if (attempt && attempt.catch) { attempt.catch(voiceUnplayable); }
+      } else {
+        audio.pause();
+      }
     });
     audio.addEventListener('play', function () {
       play.textContent = '❚❚';
+      play.setAttribute('aria-label', 'Pause voice note');
       eq.classList.add('playing');
     });
     audio.addEventListener('pause', function () {
       play.textContent = '▶';
+      play.setAttribute('aria-label', 'Play voice note');
       eq.classList.remove('playing');
     });
     audio.addEventListener('ended', function () {
       play.textContent = '▶';
+      play.setAttribute('aria-label', 'Play voice note');
       eq.classList.remove('playing');
       audio.currentTime = 0;
     });

@@ -23,6 +23,11 @@
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
+  function escAttr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   /* shade('#rrggbb', 0.2) lightens 20%, shade(c, -0.2) darkens 20% */
   function shade(hex, amt) {
     var n = parseInt(hex.slice(1), 16);
@@ -326,8 +331,8 @@
         '<path class="rk-cord-dash" d="' + route + '" fill="none" stroke="' + lite + '" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.85"/>' +
         '<path class="rk-cord-dash" d="' + route + '" fill="none" stroke="' + G + '" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2.5 11" opacity="0.9"/>';
       /* beads threaded on the cord */
-      s += '<circle cx="' + N(endX + 108) + '" cy="' + N(ty + 9) + '" r="6.5" fill="' + G + '" stroke="' + GD + '" stroke-width="1"/>' +
-           '<circle cx="' + N(endX + 88) + '" cy="' + N(ty - 4) + '" r="5" fill="' + PEARL + '" stroke="' + shade(PEARL, -0.2) + '" stroke-width="1"/>';
+      s += '<circle class="rk-cord-bead" cx="' + N(endX + 108) + '" cy="' + N(ty + 9) + '" r="6.5" fill="' + G + '" stroke="' + GD + '" stroke-width="1"/>' +
+           '<circle class="rk-cord-bead" cx="' + N(endX + 88) + '" cy="' + N(ty - 4) + '" r="5" fill="' + PEARL + '" stroke="' + shade(PEARL, -0.2) + '" stroke-width="1"/>';
       /* tassel */
       var tx = endX, k;
       s += '<g class="rk-tassel">';
@@ -661,9 +666,14 @@
 
     body += '<g class="rk-medallion" filter="url(#' + uid + 'sh)">' + med + '</g>';
 
-    var label = (opts.label || (d.name + ' rakhi — ' + d.title));
     var attrs = 'xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + VW + ' ' + VH + '" ' +
-      'class="rk-svg' + (opts.className ? ' ' + opts.className : '') + '" role="img" aria-label="' + label + '"';
+      'class="rk-svg' + (opts.className ? ' ' + escAttr(opts.className) : '') + '"';
+    if (opts.decorative) {
+      attrs += ' aria-hidden="true" focusable="false"';
+    } else {
+      var label = (opts.label || (d.name + ' rakhi — ' + d.title));
+      attrs += ' role="img" aria-label="' + escAttr(label) + '"';
+    }
     if (opts.width) { attrs += ' width="' + opts.width + '"'; }
     if (opts.height) { attrs += ' height="' + opts.height + '"'; }
 

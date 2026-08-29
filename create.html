@@ -87,7 +87,7 @@
             <audio id="voiceAudio" controls></audio>
             <button type="button" class="btn btn-ghost" id="voiceRemove">Remove</button>
           </div>
-          <p class="hint warn" id="voiceNote" hidden>Voice notes weave a much longer link — it travels best over WhatsApp, Telegram or email.</p>
+          <p class="hint warn" id="voiceNote" hidden>Voice notes weave a much longer link — you’ll copy it and paste it into WhatsApp, Telegram or an email yourself.</p>
         </div>
       </section>
 
@@ -95,7 +95,8 @@
         <h2><span class="step-num">3</span> Send the thread</h2>
         <p class="step-sub">The whole rakhi — design, words, voice — lives inside this one link.</p>
         <button type="button" class="btn btn-primary btn-big" id="weaveBtn">🪢 Weave the link</button>
-        <p class="weave-error" id="weaveError" hidden></p>
+        <p class="weave-error" id="weaveError" role="alert"></p>
+        <span class="sr-only" role="status" id="copyStatus"></span>
 
         <div class="share-box" id="shareBox" hidden>
           <div class="link-row">
